@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chimmi Mart — Top Up Robux Tema Piknik</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Fredoka & Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Fredoka', 'Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        picnic: {
+                            red: '#E63946',
+                            redHover: '#D62839',
+                            redLight: '#FFE5E8',
+                            green: '#2D9348',
+                            greenHover: '#237A3A',
+                            greenLight: '#E3F6E8',
+                            meadow: '#F3FAF1',
+                            cream: '#FFFDF7',
+                            cardBg: '#FFFFFF',
+                            inputBg: '#F9FCF7',
+                            border: '#D5E8D4',
+                            darkText: '#1E293B',
+                        }
+                    },
+                    animation: {
+                        'float': 'float 3.5s ease-in-out infinite',
+                        'wiggle': 'wiggle 4s ease-in-out infinite',
+                        'twinkle': 'twinkle 3.5s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-8px)' },
+                        },
+                        wiggle: {
+                            '0%, 100%': { transform: 'rotate(-2deg)' },
+                            '50%': { transform: 'rotate(2deg)' },
+                        },
+                        twinkle: {
+                            '0%, 100%': { opacity: '0.45', transform: 'scale(0.95)' },
+                            '50%': { opacity: '1', transform: 'scale(1.1)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Latar belakang cerah padang rumput piknik & sinar matahari hangat */
+        body {
+            background-color: #F4FBF2;
+            background-image: 
+                radial-gradient(circle at 12% 10%, rgba(254, 240, 138, 0.55) 0%, transparent 38%),
+                radial-gradient(ellipse 85% 50% at 50% 0%, rgba(187, 247, 208, 0.65), transparent),
+                radial-gradient(ellipse 70% 50% at 88% 25%, rgba(254, 205, 211, 0.45), transparent),
+                linear-gradient(180deg, #F0FDF4 0%, #FFFBEB 55%, #ECFDF5 100%);
+            background-attachment: fixed;
+            color: #1E293B;
+        }
+
+        /* Pola kain piknik kotak-kotak (Gingham Merah & Putih) */
+        .gingham-red {
+            background-color: #FFF5F5;
+            background-image:
+                linear-gradient(90deg, rgba(230, 57, 70, 0.14) 50%, transparent 50%),
+                linear-gradient(rgba(230, 57, 70, 0.14) 50%, transparent 50%);
+            background-size: 24px 24px;
+        }
+
+        /* Pola kain piknik kotak-kotak halus untuk header/aksen */
+        .gingham-strip {
+            background-color: #E63946;
+            background-image:
+                linear-gradient(90deg, rgba(255, 255, 255, 0.28) 50%, transparent 50%),
+                linear-gradient(rgba(255, 255, 255, 0.28) 50%, transparent 50%);
+            background-size: 16px 16px;
+        }
+
+        /* Menghilangkan panah spinner pada input number */
+        input[type=number]::-webkit-inner-spin-button, 
+        input[type=number]::-webkit-outer-spin-button { 
+            -webkit-appearance: none; 
+            margin: 0; 
+        }
+        input[type=number] {
+            -moz-appearance: textfield;
+        }
+
+        /* Efek kartu aktif bertema piknik merah-hijau */
+        .card-active {
+            border-color: #E63946 !important;
+            background: linear-gradient(145deg, #FFF1F2, #FFFFFF) !important;
+            box-shadow: 0 8px 20px -4px rgba(230, 57, 70, 0.22), 0 0 0 2px rgba(230, 57, 70, 0.15);
+        }
+
+        /* Custom scrollbar cerah */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F0FDF4;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #86EFAC;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #E63946;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-picnic-red selection:text-white relative overflow-x-hidden">
+
+    <!-- Dekorasi Elemen Piknik Melayang di Background -->
+    <div class="pointer-events-none fixed inset-0 overflow-hidden z-0" aria-hidden="true">
+        <!-- Daun & Stroberi Dekoratif -->
+        <div class="absolute top-24 left-[7%] text-2xl sm:text-3xl opacity-75 animate-float select-none">🍓</div>
+        <div class="absolute top-40 right-[9%] text-2xl sm:text-3xl opacity-75 animate-wiggle select-none">🧺</div>
+        <div class="absolute top-[52%] left-[5%] text-xl sm:text-2xl opacity-70 animate-twinkle select-none">🌼</div>
+        <div class="absolute top-[64%] right-[7%] text-2xl sm:text-3xl opacity-75 animate-float select-none" style="animation-delay: 1.2s;">🍉</div>
+        <div class="absolute bottom-24 left-[12%] text-xl sm:text-2xl opacity-70 animate-twinkle select-none" style="animation-delay: 0.8s;">🍀</div>
+        <div class="absolute bottom-32 right-[14%] text-xl sm:text-2xl opacity-70 animate-wiggle select-none" style="animation-delay: 1.5s;">🌸</div>
+    </div>
+
+    <!-- Toast Notification Container (Pengganti alert) -->
+    <div id="toast-container" class="fixed top-20 right-4 left-4 sm:left-auto sm:w-96 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- 1. HEADER / NAVBAR -->
+    <header class="sticky top-0 z-40 w-full bg-white/90 backdrop-blur-md border-b-2 border-picnic-green/20 shadow-sm">
+        <!-- Pita Gingham Merah-Putih Tipis di Paling Atas -->
+        <div class="h-2 w-full gingham-strip"></div>
+        
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <!-- Logo Toko -->
+            <a href="#" class="flex items-center gap-2.5 group focus:outline-none">
+                <div class="w-9 h-9 rounded-xl bg-picnic-red text-white shadow-md shadow-red-200 flex items-center justify-center group-hover:scale-105 group-hover:rotate-3 transition-transform">
+                    <span class="text-lg leading-none">🍓</span>
+                </div>
+                <span class="font-display font-bold text-xl sm:text-2xl tracking-wide">
+                    <span class="text-picnic-green">CHIMMI</span><span class="text-picnic-red">MART</span>
+                </span>
+            </a>
+
+            <!-- Indikator Status Online -->
+            <div class="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-picnic-greenLight border border-picnic-green/30 shadow-xs">
+                <span class="relative flex h-2.5 w-2.5">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-picnic-green opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-picnic-green"></span>
+                </span>
+                <span class="text-xs sm:text-sm font-bold text-picnic-green">Online • Siap Piknik!</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- KONTEN UTAMA -->
+    <main class="flex-1 relative z-10 px-4 sm:px-6 pt-8 sm:pt-10 pb-16">
+        
+        <!-- 2. HERO SECTION DENGAN AVATAR ROBLOX TEMA PIKNIK -->
+        <section class="max-w-3xl mx-auto mb-8 sm:mb-10">
+            <div class="gingham-red border-2 border-picnic-red/25 rounded-3xl p-6 sm:p-8 shadow-xl shadow-green-900/5 relative overflow-hidden">
+                <!-- Aksen Rumput Hijau di Bagian Bawah Banner -->
+                <div class="absolute bottom-0 inset-x-0 h-3 bg-gradient-to-r from-picnic-green via-emerald-500 to-picnic-green opacity-90"></div>
+
+                <div class="flex flex-col md:flex-row items-center justify-between gap-6 relative z-10">
+                    <!-- Teks Sambutan Piknik -->
+                    <div class="text-center md:text-left flex-1">
+                        <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white border border-picnic-green/30 shadow-xs mb-3">
+                            <span class="text-sm">🌿</span>
+                            <span class="font-display text-xs sm:text-sm font-bold tracking-wider uppercase text-picnic-green">
+                                WELCOME TO CHIMMI MART
+                            </span>
+                        </div>
+                        
+                        <h1 class="font-display font-bold text-3xl sm:text-5xl tracking-tight leading-tight mb-3">
+                            <span class="text-picnic-green">TOP UP</span> <span class="text-picnic-red">ROBUX</span>
+                        </h1>
+                        
+                        <p class="text-slate-600 text-sm sm:text-base max-w-md mx-auto md:mx-0 font-medium leading-relaxed">
+                            Pilih jumlah Robux dan metode pembayaran favoritmu sambil santai piknik bareng Chimmi! 🧺🍓
+                        </p>
+
+                        <!-- Badge Info Cepat -->
+                        <div class="flex flex-wrap items-center justify-center md:justify-start gap-2 mt-4">
+                            <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-picnic-green text-white text-xs font-semibold shadow-xs">
+                                ⚡ Proses Kilat
+                            </span>
+                            <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-picnic-red text-white text-xs font-semibold shadow-xs">
+                                🍓 Rate Rp 145 / R$
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- ILUSTRASI AVATAR ROBLOX KARAKTER PIKNIK -->
+                    <div class="shrink-0 flex flex-col items-center">
+                        <div class="relative w-44 h-44 sm:w-48 sm:h-48 rounded-full bg-gradient-to-b from-sky-100 via-emerald-50 to-green-200 border-4 border-white shadow-lg flex items-center justify-center animate-float">
+                            <!-- SVG Karakter Roblox Blocky Menggemaskan Bertema Piknik Stroberi -->
+                            <svg viewBox="0 0 220 220" class="w-40 h-40 sm:w-44 sm:h-44 drop-shadow-md" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Avatar Roblox Tema Piknik Chimmi Mart">
+                                <!-- Sinar Matahari Latar -->
+                                <circle cx="172" cy="44" r="16" fill="#FDE047" opacity="0.85"/>
+                                
+                                <!-- Rambut Belakang Cokelat Hangat -->
+                                <rect x="64" y="54" width="92" height="72" rx="22" fill="#5C3A21"/>
+                                <path d="M58 95C52 112 56 128 66 134L72 108Z" fill="#5C3A21"/>
+                                <path d="M162 95C168 112 164 128 154 134L148 108Z" fill="#5C3A21"/>
+
+                                <!-- Kaki Blocky Roblox -->
+                                <rect x="82" y="162" width="24" height="34" rx="6" fill="#FFE4D6" stroke="#E2B49A" stroke-width="2"/>
+                                <rect x="114" y="162" width="24" height="34" rx="6" fill="#FFE4D6" stroke="#E2B49A" stroke-width="2"/>
+                                <!-- Sepatu Piknik Merah Stroberi -->
+                                <rect x="80" y="182" width="28" height="16" rx="6" fill="#E63946"/>
+                                <rect x="112" y="182" width="28" height="16" rx="6" fill="#E63946"/>
+                                <path d="M84 184H104" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+                                <path d="M116 184H136" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+
+                                <!-- Tangan Kiri Roblox (Melambai Ceria) -->
+                                <g transform="rotate(-18 66 122)">
+                                    <rect x="46" y="114" width="22" height="44" rx="9" fill="#FFE4D6" stroke="#E2B49A" stroke-width="2"/>
+                                    <!-- Lengan Baju Puff Putih -->
+                                    <rect x="45" y="112" width="24" height="16" rx="7" fill="#FFFFFF" stroke="#E63946" stroke-width="2"/>
+                                </g>
+
+                                <!-- Tangan Kanan Roblox (Memegang Keranjang Piknik) -->
+                                <g transform="rotate(14 154 122)">
+                                    <rect x="150" y="114" width="22" height="44" rx="9" fill="#FFE4D6" stroke="#E2B49A" stroke-width="2"/>
+                                    <rect x="149" y="112" width="24" height="16" rx="7" fill="#FFFFFF" stroke="#E63946" stroke-width="2"/>
+                                </g>
+
+                                <!-- Badan Blocky Roblox (Dress Overall Piknik Merah & Hijau) -->
+                                <rect x="76" y="112" width="68" height="56" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+                                <!-- Overall / Rok Gingham Merah Piknik -->
+                                <path d="M76 130H144V158C144 164.627 138.627 170 132 170H88C81.3726 170 76 164.627 76 158V130Z" fill="#E63946"/>
+                                <!-- Motif Kotak-kotak Halus pada Overall -->
+                                <rect x="86" y="132" width="12" height="36" fill="#FFFFFF" opacity="0.22"/>
+                                <rect x="110" y="132" width="12" height="36" fill="#FFFFFF" opacity="0.22"/>
+                                <rect x="132" y="132" width="8" height="36" fill="#FFFFFF" opacity="0.22"/>
+                                <rect x="78" y="142" width="64" height="10" fill="#FFFFFF" opacity="0.22"/>
+                                <!-- Tali Overall -->
+                                <rect x="86" y="112" width="10" height="22" rx="3" fill="#E63946"/>
+                                <rect x="124" y="112" width="10" height="22" rx="3" fill="#E63946"/>
+                                <!-- Kancing Daun Hijau -->
+                                <circle cx="91" cy="132" r="3.5" fill="#2D9348"/>
+                                <circle cx="129" cy="132" r="3.5" fill="#2D9348"/>
+                                <!-- Pita Hijau di Kerah -->
+                                <path d="M110 118L101 113V123L110 118Z" fill="#2D9348"/>
+                                <path d="M110 118L119 113V123L110 118Z" fill="#2D9348"/>
+                                <circle cx="110" cy="118" r="3" fill="#FACC15"/>
+
+                                <!-- Kepala Khas Roblox (Rounded Blocky Head) -->
+                                <rect x="72" y="54" width="76" height="62" rx="20" fill="#FFE4D6" stroke="#E2B49A" stroke-width="2"/>
+
+                                <!-- Poni Rambut Lucu -->
+                                <path d="M72 74C72 58 86 52 110 52C134 52 148 58 148 74C140 68 132 67 124 73C118 66 112 66 110 73C104 66 96 66 90 73C84 68 78 69 72 74Z" fill="#5C3A21"/>
+
+                                <!-- Wajah Roblox Imut -->
+                                <!-- Mata Berbinar -->
+                                <ellipse cx="93" cy="88" rx="5.5" ry="6.5" fill="#1E293B"/>
+                                <circle cx="91.5" cy="85.5" r="2" fill="#FFFFFF"/>
+                                <ellipse cx="127" cy="88" rx="5.5" ry="6.5" fill="#1E293B"/>
+                                <circle cx="125.5" cy="85.5" r="2" fill="#FFFFFF"/>
+                                <!-- Pipi Merona Stroberi -->
+                                <ellipse cx="83" cy="96" rx="6" ry="3.5" fill="#FB7185" opacity="0.55"/>
+                                <ellipse cx="137" cy="96" rx="6" ry="3.5" fill="#FB7185" opacity="0.55"/>
+                                <!-- Senyum Manis -->
+                                <path d="M103 98C106 103 114 103 117 98" stroke="#1E293B" stroke-width="3" stroke-linecap="round"/>
+
+                                <!-- Topi Piknik Stroberi / Topi Jerami Pita Merah -->
+                                <ellipse cx="110" cy="54" rx="54" ry="12" fill="#FDE68A" stroke="#D97706" stroke-width="2"/>
+                                <path d="M76 54C76 34 90 26 110 26C130 26 144 34 144 54H76Z" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+                                <!-- Pita Merah & Stroberi di Topi -->
+                                <rect x="77" y="45" width="66" height="7" rx="3.5" fill="#E63946"/>
+                                <!-- Ikon Stroberi Kecil di Topi -->
+                                <path d="M134 38C138 38 141 41 140 46C139 50 135 53 134 53C133 53 129 50 128 46C127 41 130 38 134 38Z" fill="#E63946"/>
+                                <path d="M129 39L134 41L139 39L136 36L134 38L132 36L129 39Z" fill="#2D9348"/>
+
+                                <!-- Keranjang Piknik Mini di Tangan Kanan -->
+                                <g transform="translate(148, 146)">
+                                    <path d="M6 10C6 3 26 3 26 10" stroke="#B45309" stroke-width="2.5" fill="none"/>
+                                    <rect x="2" y="10" width="28" height="18" rx="4" fill="#D97706" stroke="#92400E" stroke-width="1.5"/>
+                                    <path d="M2 15H30" stroke="#FFF1F2" stroke-width="3"/>
+                                    <circle cx="10" cy="9" r="4" fill="#E63946"/>
+                                    <circle cx="21" cy="9" r="4" fill="#2D9348"/>
+                                </g>
+                            </svg>
+                        </div>
+                        <span class="mt-2.5 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-picnic-red/30 text-xs font-display font-bold text-picnic-red shadow-xs">
+                            <span>🍓</span> Chimmi Picnic Avatar
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. FORM PEMESANAN SATU HALAMAN (SINGLE-PAGE CHECKOUT CARD) -->
+        <section class="max-w-2xl mx-auto">
+            <div class="bg-picnic-cardBg/95 backdrop-blur-xl border-2 border-picnic-border rounded-3xl p-5 sm:p-8 shadow-xl shadow-green-950/10">
+                
+                <!-- STEP 00: USERNAME ROBLOX -->
+                <div class="pb-7 border-b-2 border-dashed border-picnic-border">
+                    <div class="flex items-start gap-3.5 mb-4">
+                        <div class="w-10 h-10 rounded-2xl bg-picnic-red text-white shadow-sm shadow-red-200 flex items-center justify-center shrink-0 mt-0.5">
+                            <span class="font-display font-bold text-sm">00</span>
+                        </div>
+                        <div>
+                            <h2 class="font-display font-bold text-lg sm:text-xl text-slate-800">Username Roblox</h2>
+                            <p class="text-xs sm:text-sm text-slate-500">Masukkan username akun Roblox kamu.</p>
+                        </div>
+                    </div>
+
+                    <div class="relative">
+                        <input 
+                            type="text" 
+                            id="roblox-username" 
+                            placeholder="Contoh: chimmipicnic99"
+                            autocomplete="off"
+                            class="w-full bg-picnic-inputBg border-2 border-picnic-border focus:border-picnic-green focus:ring-4 focus:ring-picnic-green/15 rounded-2xl px-4 py-3.5 text-slate-800 placeholder-slate-400 text-sm sm:text-base font-medium transition-all outline-none"
+                        >
+                    </div>
+                    <p class="text-xs text-picnic-green font-medium mt-2.5 flex items-center gap-1.5">
+                        <svg class="w-4 h-4 text-picnic-green shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                        <span>Pastikan username Roblox sudah benar sebelum memesan.</span>
+                    </p>
+                </div>
+
+                <!-- STEP 01: PILIH JUMLAH ROBUX -->
+                <div class="py-7 border-b-2 border-dashed border-picnic-border">
+                    <div class="flex items-center justify-between gap-2 mb-4">
+                        <div class="flex items-start gap-3.5">
+                            <div class="w-10 h-10 rounded-2xl bg-picnic-green text-white shadow-sm shadow-green-200 flex items-center justify-center shrink-0 mt-0.5">
+                                <span class="font-display font-bold text-sm">01</span>
+                            </div>
+                            <div>
+                                <h2 class="font-display font-bold text-lg sm:text-xl text-slate-800">Pilih Jumlah Robux</h2>
+                                <p class="text-xs sm:text-sm text-slate-500">Tentukan nominal paket piknik yang ingin dibeli.</p>
+                            </div>
+                        </div>
+                        <span class="hidden sm:inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-picnic-redLight border border-picnic-red/25 text-xs font-bold text-picnic-red">
+                            🍓 Rp 145 / R$
+                        </span>
+                    </div>
+
+                    <!-- Grid 3x2 Kartu Pilihan Paket Robux -->
+                    <div id="preset-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-4">
+                        <!-- Kartu 100 Robux (Default Selected) -->
+                        <button type="button" data-robux="100" class="preset-card card-active group relative flex flex-col items-center justify-center p-4 rounded-2xl bg-picnic-inputBg border-2 border-picnic-border hover:border-picnic-red/60 transition-all text-center cursor-pointer">
+                            <span class="text-base mb-1">🍓</span>
+                            <span class="font-display font-bold text-sm sm:text-base text-slate-800">100 Robux</span>
+                            <span class="text-xs sm:text-sm font-semibold text-picnic-green mt-0.5">Rp 14.500</span>
+                        </button>
+
+                        <!-- Kartu 200 Robux -->
+                        <button type="button" data-robux="200" class="preset-card group relative flex flex-col items-center justify-center p-4 rounded-2xl bg-picnic-inputBg border-2 border-picnic-border hover:border-picnic-red/60 transition-all text-center cursor-pointer">
+                            <span class="text-base mb-1">🍉</span>
+                            <span class="font-display font-bold text-sm sm:text-base text-slate-800">200 Robux</span>
+                            <span class="text-xs sm:text-sm font-semibold text-picnic-green mt-0.5">Rp 29.000</span>
+                        </button>
+
+                        <!-- Kartu 500 Robux -->
+                        <button type="button" data-robux="500" class="preset-card group relative flex flex-col items-center justify-center p-4 rounded-2xl bg-picnic-inputBg border-2 border-picnic-border hover:border-picnic-red/60 transition-all text-center cursor-pointer">
+                            <span class="text-base mb-1">🧺</span>
+                            <span class="font-display font-bold text-sm sm:text-base text-slate-800">500 Robux</span>
+                            <span class="text-xs sm:text-sm font-semibold text-picnic-green mt-0.5">Rp 72.500</span>
+                        </button>
+
+                        <!-- Kartu 1.000 Robux -->
+                        <button type="button" data-robux="1000" class="preset-card group relative flex flex-col items-center justify-center p-4 rounded-2xl bg-picnic-inputBg border-2 border-picnic-border hover:border-picnic-red/60 transition-all text-center cursor-pointer">
+                            <span class="text-base mb-1">🍰</span>
+                            <span class="font-display font-bold text-sm sm:text-base text-slate-800">1.000 Robux</span>
+                            <span class="text-xs sm:text-sm font-semibold text-picnic-green mt-0.5">Rp 145.000</span>
+                        </button>
+
+                        <!-- Kartu 2.000 Robux -->
+                        <button type="button" data-robux="2000" class="preset-card group relative flex flex-col items-center justify-center p-4 rounded-2xl bg-picnic-inputBg border-2 border-picnic-border hover:border-picnic-red/60 transition-all text-center cursor-pointer">
+                            <span class="text-base mb-1">🥪</span>
+                            <span class="font-display font-bold text-sm sm:text-base text-slate-800">2.000 Robux</span>
+                            <span class="text-xs sm:text-sm font-semibold text-picnic-green mt-0.5">Rp 290.000</span>
+                        </button>
+
+                        <!-- Kartu 5.000 Robux -->
+                        <button type="button" data-robux="5000" class="preset-card group relative flex flex-col items-center justify-center p-4 rounded-2xl bg-picnic-inputBg border-2 border-picnic-border hover:border-picnic-red/60 transition-all text-center cursor-pointer">
+                            <span class="text-base mb-1">👑</span>
+                            <span class="font-display font-bold text-sm sm:text-base text-slate-800">5.000 Robux</span>
+                            <span class="text-xs sm:text-sm font-semibold text-picnic-green mt-0.5">Rp 725.000</span>
+                        </button>
+                    </div>
+
+                    <!-- Kotak Custom Robux -->
+                    <div id="custom-robux-box" class="bg-picnic-meadow border-2 border-picnic-border rounded-2xl p-4 transition-all">
+                        <div class="flex items-center justify-between mb-2.5">
+                            <label for="custom-robux" class="font-display font-bold text-sm sm:text-base text-slate-800 flex items-center gap-1.5">
+                                <span>🌱</span> Custom Robux
+                            </label>
+                            <span class="text-xs font-semibold text-picnic-red bg-white px-2.5 py-0.5 rounded-full border border-picnic-red/20">
+                                Rp 145 / Robux
+                            </span>
+                        </div>
+                        <div class="relative">
+                            <input 
+                                type="number" 
+                                id="custom-robux" 
+                                min="1"
+                                placeholder="Masukkan jumlah Robux bebas..."
+                                class="w-full bg-white border-2 border-picnic-border focus:border-picnic-red focus:ring-4 focus:ring-picnic-red/15 rounded-xl px-4 py-3 text-slate-800 placeholder-slate-400 text-sm sm:text-base font-medium transition-all outline-none"
+                            >
+                            <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-bold text-picnic-green pointer-events-none">
+                                R$
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STEP 02: METODE PEMBAYARAN -->
+                <div class="pt-7">
+                    <div class="flex items-start gap-3.5 mb-4">
+                        <div class="w-10 h-10 rounded-2xl bg-picnic-red text-white shadow-sm shadow-red-200 flex items-center justify-center shrink-0 mt-0.5">
+                            <span class="font-display font-bold text-sm">02</span>
+                        </div>
+                        <div>
+                            <h2 class="font-display font-bold text-lg sm:text-xl text-slate-800">Metode Pembayaran</h2>
+                            <p class="text-xs sm:text-sm text-slate-500">Pilih metode pembayaran favoritmu.</p>
+                        </div>
+                    </div>
+
+                    <!-- Pilihan Metode Pembayaran -->
+                    <div class="flex flex-col gap-3 mb-6" id="payment-methods">
+                        <!-- 1. QRIS (Dengan Tampilan Langsung Gambar QRIS Piknik) -->
+                        <div 
+                            role="button" 
+                            tabindex="0"
+                            data-method="QRIS" 
+                            data-label="QRIS"
+                            class="payment-card card-active flex flex-col p-4 rounded-2xl bg-picnic-inputBg border-2 border-picnic-border hover:border-picnic-red/60 transition-all cursor-pointer select-none"
+                        >
+                            <div class="flex items-center justify-between w-full">
+                                <div class="flex items-center gap-3.5">
+                                    <div class="w-11 h-11 rounded-xl bg-picnic-redLight border border-picnic-red/25 flex items-center justify-center text-picnic-red shrink-0">
+                                        <!-- Ikon QR -->
+                                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <div class="font-display font-bold text-sm sm:text-base text-slate-800 flex items-center gap-2">
+                                            <span>QRIS Chimmi Mart</span>
+                                            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-picnic-greenLight text-picnic-green">Otomatis Muncul</span>
+                                        </div>
+                                        <div class="text-xs text-slate-500">Scan kode QRIS di bawah ini & kirim bukti via WhatsApp</div>
+                                    </div>
+                                </div>
+                                <span id="qris-arrow" class="text-picnic-red font-extrabold text-base transition-transform duration-200 rotate-90">→</span>
+                            </div>
+
+                            <!-- Panel Kontainer Gambar QRIS (Muncul saat QRIS dipilih) -->
+                            <div id="qris-panel" class="mt-4 pt-4 border-t-2 border-dashed border-picnic-red/25 w-full cursor-default" onclick="event.stopPropagation()">
+                                <div class="bg-white rounded-2xl p-3.5 sm:p-4 border-2 border-picnic-green/25 shadow-sm flex flex-col items-center">
+                                    <div class="relative group w-full max-w-[270px] sm:max-w-[300px] rounded-2xl overflow-hidden border-2 border-picnic-red/30 shadow-md bg-picnic-meadow">
+                                        <img 
+                                            id="qris-image"
+                                            src="scan (1).png" 
+                                            alt="QRIS Chimmi Mart" 
+                                            onerror="this.onerror=null; this.src='https://placehold.co/600x600/F3FAF1/E63946?text=QRIS+Chimmi+Mart';"
+                                            class="w-full h-auto object-contain block transition-transform duration-300 group-hover:scale-[1.02]"
+                                        >
+                                    </div>
+
+                                    <!-- Tombol Perbesar & Unduh QRIS -->
+                                    <div class="flex flex-wrap items-center justify-center gap-2.5 mt-3.5 w-full">
+                                        <button 
+                                            type="button" 
+                                            onclick="openQrisModal(event)"
+                                            class="px-3.5 py-2 rounded-xl bg-picnic-redLight hover:bg-picnic-red text-picnic-red hover:text-white border border-picnic-red/30 text-xs font-bold transition-colors flex items-center gap-1.5 cursor-pointer"
+                                        >
+                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"/>
+                                            </svg>
+                                            <span>Perbesar QRIS</span>
+                                        </button>
+                                        <a 
+                                            href="scan (1).png" 
+                                            download="QRIS-Chimmi-Mart.png"
+                                            onclick="event.stopPropagation(); showToast('Mengunduh gambar QRIS Chimmi Mart...', 'success')"
+                                            class="px-3.5 py-2 rounded-xl bg-picnic-greenLight hover:bg-picnic-green text-picnic-green hover:text-white border border-picnic-green/30 text-xs font-bold transition-colors flex items-center gap-1.5 cursor-pointer"
+                                        >
+                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                                            </svg>
+                                            <span>Simpan QRIS</span>
+                                        </a>
+                                    </div>
+
+                                    <p class="text-[11px] sm:text-xs text-slate-600 text-center mt-3 leading-relaxed bg-picnic-meadow px-3 py-2 rounded-xl border border-picnic-border">
+                                        🍓 Scan menggunakan <span class="font-bold text-slate-800">DANA, GoPay, OVO, ShopeePay, atau Mobile Banking</span> sesuai total pembayaran, lalu klik <span class="font-bold text-picnic-red">PESAN SEKARANG</span> untuk kirim bukti transfer ke WhatsApp!
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 2. DANA -->
+                        <div 
+                            role="button" 
+                            tabindex="0"
+                            data-method="DANA" 
+                            data-label="DANA (085651261506)"
+                            class="payment-card flex items-center justify-between gap-2 p-4 rounded-2xl bg-picnic-inputBg border-2 border-picnic-border hover:border-picnic-red/60 transition-all cursor-pointer select-none"
+                        >
+                            <div class="flex items-center gap-3.5 min-w-0">
+                                <div class="w-11 h-11 rounded-xl bg-sky-100 border border-sky-200 flex items-center justify-center text-sky-600 font-display font-extrabold text-xs shrink-0">
+                                    DANA
+                                </div>
+                                <div class="truncate">
+                                    <div class="font-display font-bold text-sm sm:text-base text-slate-800">DANA</div>
+                                    <div class="text-xs text-slate-600 font-mono font-semibold">085651261506</div>
+                                </div>
+                            </div>
+                            <button 
+                                type="button" 
+                                onclick="copyNumber(event, '085651261506', 'DANA')"
+                                class="px-3.5 py-2 rounded-xl bg-picnic-greenLight hover:bg-picnic-green text-picnic-green hover:text-white border border-picnic-green/30 text-xs font-bold transition-colors shrink-0 flex items-center gap-1.5 cursor-pointer"
+                                title="Salin nomor DANA"
+                            >
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                                </svg>
+                                <span>Salin</span>
+                            </button>
+                        </div>
+
+                        <!-- 3. GoPay -->
+                        <div 
+                            role="button" 
+                            tabindex="0"
+                            data-method="GoPay" 
+                            data-label="GoPay (085651261506)"
+                            class="payment-card flex items-center justify-between gap-2 p-4 rounded-2xl bg-picnic-inputBg border-2 border-picnic-border hover:border-picnic-red/60 transition-all cursor-pointer select-none"
+                        >
+                            <div class="flex items-center gap-3.5 min-w-0">
+                                <div class="w-11 h-11 rounded-xl bg-emerald-100 border border-emerald-200 flex items-center justify-center text-emerald-700 font-display font-extrabold text-[11px] shrink-0">
+                                    GOPAY
+                                </div>
+                                <div class="truncate">
+                                    <div class="font-display font-bold text-sm sm:text-base text-slate-800">GoPay</div>
+                                    <div class="text-xs text-slate-600 font-mono font-semibold">085651261506</div>
+                                </div>
+                            </div>
+                            <button 
+                                type="button" 
+                                onclick="copyNumber(event, '085651261506', 'GoPay')"
+                                class="px-3.5 py-2 rounded-xl bg-picnic-greenLight hover:bg-picnic-green text-picnic-green hover:text-white border border-picnic-green/30 text-xs font-bold transition-colors shrink-0 flex items-center gap-1.5 cursor-pointer"
+                                title="Salin nomor GoPay"
+                            >
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                                </svg>
+                                <span>Salin</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- RINGKASAN PESANAN (ORDER SUMMARY) -->
+                    <div class="gingham-red border-2 border-picnic-red/25 rounded-2xl p-4 sm:p-5 mb-6 space-y-3 text-xs sm:text-sm">
+                        <div class="bg-white/90 backdrop-blur-xs rounded-xl p-3.5 sm:p-4 space-y-2.5 border border-white">
+                            <div class="flex items-center justify-between gap-4">
+                                <span class="text-slate-500 font-medium">Username Roblox</span>
+                                <span id="summary-username" class="font-bold text-slate-800 truncate max-w-[180px] sm:max-w-[260px]">-</span>
+                            </div>
+                            <div class="flex items-center justify-between gap-4">
+                                <span class="text-slate-500 font-medium">Produk dipilih</span>
+                                <span id="summary-product" class="font-bold text-picnic-green">100 Robux</span>
+                            </div>
+                            <div class="flex items-center justify-between gap-4">
+                                <span class="text-slate-500 font-medium">Metode pembayaran</span>
+                                <span id="summary-payment" class="font-bold text-slate-800 text-right">QRIS</span>
+                            </div>
+
+                            <!-- Garis Pemisah Tipis Putus-putus -->
+                            <div class="border-t-2 border-dashed border-picnic-border my-2.5"></div>
+
+                            <div class="flex items-center justify-between pt-0.5">
+                                <span class="text-slate-700 font-bold text-sm sm:text-base">Total pembayaran</span>
+                                <span id="summary-total" class="font-display font-bold text-xl sm:text-2xl text-picnic-red">
+                                    Rp 14.500
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TOMBOL AKSI UTAMA -->
+                    <button 
+                        type="button" 
+                        id="order-btn"
+                        class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-picnic-red to-rose-500 hover:from-picnic-redHover hover:to-picnic-red active:scale-[0.99] text-white font-display font-bold text-base sm:text-lg tracking-wider uppercase shadow-lg shadow-red-300 transition-all flex items-center justify-center gap-2.5 cursor-pointer"
+                    >
+                        <span>🧺 PESAN SEKARANG</span>
+                        <span class="text-xl leading-none">→</span>
+                    </button>
+
+                    <p class="text-center text-xs text-slate-500 font-medium mt-3.5">
+                        🌿 Pemesanan mudah & ramah langsung melalui WhatsApp admin.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- 4. FOOTER -->
+    <footer class="relative z-10 bg-white/80 border-t-2 border-picnic-green/20 py-6 px-4 text-center">
+        <p class="text-xs sm:text-sm text-slate-600 font-medium">
+            © 2026 <span class="font-display font-bold text-picnic-green">Chimmi</span> <span class="font-display font-bold text-picnic-red">Mart</span> 🍓 • All rights reserved.
+        </p>
+    </footer>
+
+    <!-- MODAL PRATINJAU QRIS (PERBESAR) -->
+    <div id="qris-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/75 backdrop-blur-sm" onclick="closeQrisModal()">
+        <div class="bg-white border-4 border-picnic-red/30 rounded-3xl p-4 sm:p-6 max-w-md w-full shadow-2xl relative animate-float" style="animation-duration: 5s;" onclick="event.stopPropagation()">
+            <div class="flex items-center justify-between mb-3">
+                <div class="flex items-center gap-2">
+                    <span class="text-lg">🍓</span>
+                    <h3 class="font-display font-bold text-lg text-slate-800">Scan QRIS Chimmi Mart</h3>
+                </div>
+                <button 
+                    type="button" 
+                    onclick="closeQrisModal()"
+                    class="w-9 h-9 rounded-full bg-picnic-redLight hover:bg-picnic-red text-picnic-red hover:text-white flex items-center justify-center font-bold transition-colors cursor-pointer"
+                    aria-label="Tutup pratinjau QRIS"
+                >
+                    ✕
+                </button>
+            </div>
+
+            <div class="rounded-2xl overflow-hidden border-2 border-picnic-green/30 bg-picnic-meadow shadow-inner">
+                <img 
+                    src="scan (1).png" 
+                    alt="QRIS Chimmi Mart Full" 
+                    onerror="this.onerror=null; this.src='https://placehold.co/600x600/F3FAF1/E63946?text=QRIS+Chimmi+Mart';"
+                    class="w-full h-auto object-contain block"
+                >
+            </div>
+
+            <div class="mt-4 flex items-center justify-between gap-3">
+                <div class="text-xs text-slate-600">
+                    Total Bayar: <span id="modal-total-amount" class="font-display font-bold text-base text-picnic-red block">Rp 14.500</span>
+                </div>
+                <a 
+                    href="scan (1).png" 
+                    download="QRIS-Chimmi-Mart.png"
+                    onclick="showToast('Mengunduh gambar QRIS Chimmi Mart...', 'success')"
+                    class="px-4 py-2.5 rounded-xl bg-picnic-green hover:bg-picnic-greenHover text-white font-display font-bold text-xs sm:text-sm shadow-sm transition-colors flex items-center gap-1.5"
+                >
+                    <span>Simpan Gambar</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- LOGIKA INTERAKTIF & KALKULASI HARGA -->
+    <script>
+        // Konfigurasi Toko Chimmi Mart
+        const ROBUX_RATE = 145;
+        const ADMIN_WA = '6285651261506';
+
+        // State Pesanan
+        let orderState = {
+            username: '',
+            robuxAmount: 100,
+            paymentLabel: 'QRIS'
+        };
+
+        // Referensi Elemen DOM
+        const usernameInput = document.getElementById('roblox-username');
+        const presetCards = document.querySelectorAll('.preset-card');
+        const customRobuxInput = document.getElementById('custom-robux');
+        const customRobuxBox = document.getElementById('custom-robux-box');
+        const paymentCards = document.querySelectorAll('.payment-card');
+        
+        const summaryUsername = document.getElementById('summary-username');
+        const summaryProduct = document.getElementById('summary-product');
+        const summaryPayment = document.getElementById('summary-payment');
+        const summaryTotal = document.getElementById('summary-total');
+        const orderBtn = document.getElementById('order-btn');
+        const qrisPanel = document.getElementById('qris-panel');
+        const qrisArrow = document.getElementById('qris-arrow');
+        const qrisModal = document.getElementById('qris-modal');
+        const modalTotalAmount = document.getElementById('modal-total-amount');
+
+        // Fungsi Buka & Tutup Modal Perbesar QRIS
+        function openQrisModal(event) {
+            if (event) event.stopPropagation();
+            const totalRp = orderState.robuxAmount > 0 ? formatRupiah(orderState.robuxAmount * ROBUX_RATE) : 'Rp 0';
+            modalTotalAmount.textContent = totalRp;
+            qrisModal.classList.remove('hidden');
+            qrisModal.classList.add('flex');
+        }
+
+        function closeQrisModal() {
+            qrisModal.classList.add('hidden');
+            qrisModal.classList.remove('flex');
+        }
+
+        // Helper: Format angka ke pemisah ribuan titik (contoh: 14500 -> 14.500)
+        function formatNumber(num) {
+            return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+        }
+
+        // Helper: Format Rupiah lengkap
+        function formatRupiah(num) {
+            return 'Rp ' + formatNumber(num);
+        }
+
+        // Helper: Tampilkan notifikasi toast elegan (pengganti alert)
+        function showToast(message, type = 'error') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            
+            const isSuccess = type === 'success';
+            const borderClass = isSuccess ? 'border-picnic-green bg-white text-slate-800' : 'border-picnic-red bg-white text-slate-800';
+            const iconColor = isSuccess ? 'text-picnic-green' : 'text-picnic-red';
+
+            toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3.5 rounded-2xl border-2 ${borderClass} shadow-xl text-xs sm:text-sm transition-all duration-300 transform translate-y-0 opacity-100`;
+            toast.innerHTML = `
+                <svg class="w-5 h-5 ${iconColor} shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    ${isSuccess 
+                        ? '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>' 
+                        : '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>'}
+                </svg>
+                <span class="font-semibold leading-snug">${message}</span>
+            `;
+
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', '-translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        }
+
+        // Fungsi Salin Nomor Pembayaran (menggunakan execCommand sesuai kompatibilitas iframe)
+        function copyNumber(event, numberText, providerName) {
+            event.stopPropagation();
+            const card = event.currentTarget.closest('.payment-card');
+            if (card) {
+                selectPaymentCard(card);
+            }
+
+            try {
+                const tempInput = document.createElement('input');
+                tempInput.value = numberText;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                tempInput.setSelectionRange(0, 99999);
+                document.execCommand('copy');
+                document.body.removeChild(tempInput);
+                showToast(`Nomor ${providerName} (${numberText}) berhasil disalin!`, 'success');
+            } catch (err) {
+                showToast(`Nomor ${providerName}: ${numberText}`, 'success');
+            }
+        }
+
+        // Update Ringkasan Pesanan secara real-time
+        function updateSummary() {
+            const cleanUser = orderState.username.trim();
+            summaryUsername.textContent = cleanUser ? cleanUser : '-';
+
+            if (orderState.robuxAmount > 0) {
+                const totalRp = orderState.robuxAmount * ROBUX_RATE;
+                summaryProduct.textContent = `${formatNumber(orderState.robuxAmount)} Robux`;
+                summaryTotal.textContent = formatRupiah(totalRp);
+            } else {
+                summaryProduct.textContent = '-';
+                summaryTotal.textContent = 'Rp 0';
+            }
+
+            summaryPayment.textContent = orderState.paymentLabel;
+        }
+
+        // Event: Input Username Roblox
+        usernameInput.addEventListener('input', (e) => {
+            orderState.username = e.target.value;
+            updateSummary();
+        });
+
+        // Event: Klik Kartu Preset Robux
+        presetCards.forEach(card => {
+            card.addEventListener('click', () => {
+                presetCards.forEach(c => c.classList.remove('card-active'));
+                customRobuxBox.classList.remove('card-active');
+                customRobuxInput.value = '';
+
+                card.classList.add('card-active');
+                orderState.robuxAmount = parseInt(card.getAttribute('data-robux'), 10);
+                updateSummary();
+            });
+        });
+
+        // Event: Ketik pada Custom Robux
+        customRobuxInput.addEventListener('input', (e) => {
+            presetCards.forEach(c => c.classList.remove('card-active'));
+            customRobuxBox.classList.add('card-active');
+
+            const val = parseInt(e.target.value, 10);
+            if (!isNaN(val) && val > 0) {
+                orderState.robuxAmount = val;
+            } else {
+                orderState.robuxAmount = 0;
+            }
+            updateSummary();
+        });
+
+        // Fungsi Pilih Metode Pembayaran
+        function selectPaymentCard(selectedCard) {
+            paymentCards.forEach(c => c.classList.remove('card-active'));
+            selectedCard.classList.add('card-active');
+            const method = selectedCard.getAttribute('data-method');
+            orderState.paymentLabel = selectedCard.getAttribute('data-label');
+
+            // Tampilkan atau sembunyikan panel QRIS secara otomatis
+            if (method === 'QRIS') {
+                qrisPanel.classList.remove('hidden');
+                qrisArrow.classList.add('rotate-90');
+            } else {
+                qrisPanel.classList.add('hidden');
+                qrisArrow.classList.remove('rotate-90');
+            }
+
+            updateSummary();
+        }
+
+        // Event: Klik Metode Pembayaran
+        paymentCards.forEach(card => {
+            card.addEventListener('click', () => selectPaymentCard(card));
+            card.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    selectPaymentCard(card);
+                }
+            });
+        });
+
+        // Event: Klik Tombol PESAN SEKARANG -> Redirect WhatsApp
+        orderBtn.addEventListener('click', () => {
+            const username = orderState.username.trim();
+            const amount = orderState.robuxAmount;
+
+            if (!username) {
+                showToast('Harap masukkan Username Roblox terlebih dahulu!');
+                usernameInput.focus();
+                return;
+            }
+
+            if (!amount || amount <= 0) {
+                showToast('Harap pilih atau masukkan jumlah Robux yang valid!');
+                customRobuxInput.focus();
+                return;
+            }
+
+            const totalHarga = formatRupiah(amount * ROBUX_RATE);
+            const produkTeks = `${formatNumber(amount)} Robux`;
+
+            const pesanWA = 
+`Halo Admin *Chimmi Mart* 🍓, saya ingin Top Up Robux:
+
+• *Username Roblox:* ${username}
+• *Jumlah Robux:* ${produkTeks}
+• *Metode Pembayaran:* ${orderState.paymentLabel}
+• *Total Pembayaran:* ${totalHarga}
+
+Mohon diproses ya kak, terima kasih!`;
+
+            const waUrl = `https://wa.me/${ADMIN_WA}?text=${encodeURIComponent(pesanWA)}`;
+            window.open(waUrl, '_blank', 'noopener,noreferrer');
+        });
+
+        // Inisialisasi tampilan awal
+        updateSummary();
+    </script>
+</body>
+</html>
